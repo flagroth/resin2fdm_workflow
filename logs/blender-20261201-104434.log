@@ -1,0 +1,87 @@
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_Header', bl_idname 'RESIN2FDM_PT_header' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_Setup', bl_idname 'RESIN2FDM_PT_setup' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_FeatureToggles', bl_idname 'RESIN2FDM_PT_feature_toggles' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_ModelPrep', bl_idname 'RESIN2FDM_PT_model_prep' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_TipDetection', bl_idname 'RESIN2FDM_PT_tip_detection' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_MiniatureAssignment', bl_idname 'RESIN2FDM_PT_miniature_assignment' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_ThickenSupports', bl_idname 'RESIN2FDM_PT_thicken_supports' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_ThickenTips', bl_idname 'RESIN2FDM_PT_thicken_tips' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_MeshRepair', bl_idname 'RESIN2FDM_PT_mesh_repair' has been registered before, unregistering previous
+register_class(...):
+Info: Registering panel class: 'RESIN2FDM_PT_Export', bl_idname 'RESIN2FDM_PT_export' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'PrepareSceneOperator', bl_idname 'resin2fdm.prepare_scene' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'OrganizeModelsInGridOperator', bl_idname 'resin2fdm.organize_models_grid' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'SplitByLoosePartsOperator', bl_idname 'resin2fdm.split_by_loose_parts' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'AssignMiniatureOperator', bl_idname 'resin2fdm.assign_miniature' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'ThickenOperator', bl_idname 'resin2fdm.thicken' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'ApplyThicknessOperator', bl_idname 'resin2fdm.apply_thickness' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'RemoveSupportThicknessOperator', bl_idname 'resin2fdm.remove_support_thickness' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'GenerateLevelOperator', bl_idname 'resin2fdm.generate_level' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'ExportMiniatureOperator', bl_idname 'resin2fdm.export_mini' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'ExportSupportsOperator', bl_idname 'resin2fdm.export_supports' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'ExportBothOperator', bl_idname 'resin2fdm.export_both' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'Export3MFOperator', bl_idname 'resin2fdm.export_3mf' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'SetOutputFolderOperator', bl_idname 'resin2fdm.set_output_folder' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'OpenFolderOperator', bl_idname 'resin2fdm.open_folder' has been registered before, unregistering previous
+register_class(...):
+Info: Registering operator class: 'MakeAllManifoldOperator', bl_idname 'resin2fdm.make_all_manifold' has been registered before, unregistering previous
+@@R2FDM@@ {"module": "bl_ext.user_default.Resin2FDM", "edition": "lite", "features": {"tip_detection": false, "support_tips": false, "manifold_repair": false, "detection_ops": false, "auto_select": false, "tips_features": false, "enhanced_3mf": false}, "event": "addon_ready"}
+@@R2FDM@@ {"dropped": ["tip detection"], "edition": "lite", "event": "downgraded"}
+@@R2FDM@@ {"index": 1, "total": 1, "name": "WLC_Crew.stl", "event": "model_start"}
+00:02.109  io.stl           | WARNING Removed 160 degenerate triangles during import
+00:02.109  io.stl           | WARNING Removed 464 duplicate triangles during import
+00:06.062  io.stl           | WARNING Removed 160 degenerate triangles during import
+00:06.062  io.stl           | WARNING Removed 464 duplicate triangles during import
+Info: Deleted 5 data-block(s)
+Info: Deleted 784 data-block(s)
+Info: No orphaned data-blocks to purge
+Info: Separating loose parts...
+Info: Split 1 objects into 784 parts in 3.78s
+@@R2FDM@@ {"minis": 2, "parts": 784, "expected": 2, "gap": 27.6, "event": "split"}
+Support beam width: 1.00mm (mode peak 1.0mm Ã— 223 from 512 columns)
+Info: Creating MINIATURE object...
+Info: Support beam width: 1.00mm (mode peak 1.0mm Ã— 223 from 512 columns)
+Info: Creating BASE from 158 objects...
+Info: Creating SUPPORTS from 624 objects...
+Info: Created MINIATURE, BASE, SUPPORTS in 0.48s
+@@R2FDM@@ {"index": 1, "input": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\runs\\20261201-104212-7c22ff\\2 supported\\WLC_Crew.stl", "success": false, "exported": [], "parts": {}, "elapsed": 5.3, "error": "Traceback (most recent call last):\n  File \"C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\bin\\r2fdm_blender.py\", line 358, in process_lite\n    bpy.context.scene.thickness_slider.thickness = float(thickness)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Scene' object has no attribute 'thickness_slider'\n", "reason": "exception", "event": "model_done"}
+@@R2FDM@@ {"succeeded": 0, "total": 1, "event": "batch_done"}
+Traceback (most recent call last):
+  File "C:\Program Files\Blender Foundation\Blender 5.0\5.0\scripts\modules\addon_utils.py", line 566, in disable
+    mod.unregister()
+  File "C:\Users\flagr\AppData\Roaming\Blender Foundation\Blender\5.0\extensions\user_default\Resin2FDM\__init__.py", line 32, in unregister
+    module.unregister()
+  File "C:\Users\flagr\AppData\Roaming\Blender Foundation\Blender\5.0\extensions\user_default\Resin2FDM\operators\__init__.py", line 112, in unregister
+    module.unregister()
+  File "C:\Users\flagr\AppData\Roaming\Blender Foundation\Blender\5.0\extensions\user_default\Resin2FDM\operators\manifold_repair_ops.py", line 1606, in unregister
+    bpy.utils.unregister_class(cls)
+RuntimeError: unregister_class(...):, missing bl_rna attribute from '_RNAMeta' instance (may not be registered)
+Exception in module unregister(): 'C:\\Users\\flagr\\AppData\\Roaming\\Blender Foundation\\Blender\\5.0\\extensions\\user_default\\Resin2FDM\\__init__.py'
+Blender 5.0.1 (hash a3db93c5b259 built 2025-12-16 01:32:30)
+Timer 'STL Import' took 1062.62 ms
+Timer 'STL Import' took 1029.63 ms
+
+Blender quit

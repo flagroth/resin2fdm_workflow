@@ -1,0 +1,27 @@
+{
+  "settings": {
+    "support_thickness": 0.4,
+    "tips_thickness": 0.3,
+    "auto_select_sensitivity": 50,
+    "run_tip_detection": true,
+    "run_mesh_repair": false,
+    "separate_tips": false,
+    "tip_type": "CONICAL",
+    "tip_sensitivity": null,
+    "skip_support_repair": false,
+    "slicer_profile": null,
+    "support_preset": null,
+    "use_enhanced_3mf": true,
+    "support_layer_height": 0.14,
+    "export_mode": "3mf",
+    "merged": true,
+    "expected_minis": 2
+  },
+  "result_file": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\logs\\result-20261201-103753.json",
+  "models": [
+    {
+      "input": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\runs\\20261201-103451-c46c15\\2 supported\\WLC_Crew_2.stl",
+      "output_folder": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\runs\\20261201-103451-c46c15\\3 ready to print"
+    }
+  ]
+}

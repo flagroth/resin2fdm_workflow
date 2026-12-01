@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "input": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\runs\\20261201-103845-afef26\\2 supported\\WLC_Crew.stl",
+      "success": false,
+      "exported": [],
+      "parts": {},
+      "elapsed": 5.8,
+      "error": "Traceback (most recent call last):\n  File \"C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\bin\\r2fdm_blender.py\", line 358, in process_lite\n    bpy.context.scene.thickness_slider.thickness = float(thickness)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'Scene' object has no attribute 'thickness_slider'\n",
+      "reason": "exception"
+    }
+  ],
+  "edition": "lite",
+  "features": {
+    "tip_detection": false,
+    "support_tips": false,
+    "manifold_repair": false,
+    "detection_ops": false,
+    "auto_select": false,
+    "tips_features": false,
+    "enhanced_3mf": false
+  }
+}

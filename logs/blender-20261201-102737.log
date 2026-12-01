@@ -1,0 +1,19 @@
+@@R2FDM@@ {"module": "bl_ext.user_default.Resin2FDM", "edition": "lite", "features": {"tip_detection": false, "support_tips": false, "manifold_repair": false, "detection_ops": false, "auto_select": false, "tips_features": false, "enhanced_3mf": false}, "event": "addon_ready"}
+@@R2FDM@@ {"dropped": ["tip detection"], "edition": "lite", "event": "downgraded"}
+@@R2FDM@@ {"index": 1, "total": 1, "name": "WLC_Crew.stl", "event": "model_start"}
+00:05.890  io.stl           | WARNING Removed 496 duplicate triangles during import
+00:10.531  io.stl           | WARNING Removed 496 duplicate triangles during import
+Info: Deleted 5 data-block(s)
+Info: Deleted 826 data-block(s)
+Info: No orphaned data-blocks to purge
+@@R2FDM@@ {"minis": 1, "parts": 1, "expected": 2, "gap": 0.0, "event": "split"}
+@@R2FDM@@ {"message": "Separated 1 miniatures but 2 were sent for supporting \u2014 check the result before printing.", "event": "warning"}
+@@R2FDM@@ {"index": 1, "input": "C:\\Users\\flagr\\Desktop\\Resin2FDM Workflow\\runs\\20261201-102028-0788eb\\2 supported\\WLC_Crew.stl", "success": false, "exported": [], "parts": {}, "elapsed": 0.0, "error": "Nothing was left over to become supports, so this model looks like a bare miniature with no resin supports on it.", "reason": "no_supports", "event": "model_done"}
+@@R2FDM@@ {"succeeded": 0, "total": 1, "event": "batch_done"}
+Operation cancelled by user
+Operation cancelled by user
+Blender 5.0.1 (hash a3db93c5b259 built 2025-12-16 01:32:30)
+Timer 'STL Import' took 1081.04 ms
+Timer 'STL Import' took 1134.19 ms
+
+Blender quit
