@@ -1,0 +1,651 @@
+<title>Resin2FDM Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+
+<style>
+  /* ---- tokens: light is the base; both themes defined at token level ---- */
+  :root {
+    --ground:      #FBFAF8;
+    --surface:     #FFFFFF;
+    --sunk:        #F2F0EC;
+    --ink:         #1A1D21;
+    --ink-soft:    #4C535A;
+    --ink-faint:   #7B838B;
+    --rule:        #E2DFDA;
+    --rule-strong: #CFCBC4;
+    --accent:      #0F6E63;
+    --accent-ink:  #0B4F47;
+    --accent-wash: #E4F0EE;
+    --warn:        #A24A08;
+    --warn-wash:   #FAEDE0;
+
+    --step: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    --measure: 68ch;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #131619;
+      --surface:     #1A1E22;
+      --sunk:        #202429;
+      --ink:         #E9E7E3;
+      --ink-soft:    #B3BAC1;
+      --ink-faint:   #868E96;
+      --rule:        #2A2F35;
+      --rule-strong: #3A4047;
+      --accent:      #59C2B1;
+      --accent-ink:  #8AD9CB;
+      --accent-wash: #11312D;
+      --warn:        #E09A52;
+      --warn-wash:   #2E2418;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #131619;
+    --surface:     #1A1E22;
+    --sunk:        #202429;
+    --ink:         #E9E7E3;
+    --ink-soft:    #B3BAC1;
+    --ink-faint:   #868E96;
+    --rule:        #2A2F35;
+    --rule-strong: #3A4047;
+    --accent:      #59C2B1;
+    --accent-ink:  #8AD9CB;
+    --accent-wash: #11312D;
+    --warn:        #E09A52;
+    --warn-wash:   #2E2418;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 1rem + 3vw, 4rem) clamp(1.1rem, 0.6rem + 2.5vw, 3rem) 6rem;
+  }
+
+  /* ---------------------------- masthead ---------------------------- */
+
+  .masthead { padding-bottom: 2.5rem; }
+
+  .layers {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 1.75rem;
+    max-width: 7rem;
+  }
+  .layers span {
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+  .layers span:nth-child(1) { opacity: .95; width: 100%; }
+  .layers span:nth-child(2) { opacity: .70; width: 82%; }
+  .layers span:nth-child(3) { opacity: .45; width: 61%; }
+  .layers span:nth-child(4) { opacity: .22; width: 34%; }
+
+  h1 {
+    font-family: Archivo, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 1.4rem + 3vw, 3.4rem);
+    letter-spacing: -0.022em;
+    line-height: 1.04;
+    margin: 0 0 .9rem;
+    text-wrap: balance;
+  }
+
+  .standfirst {
+    font-size: clamp(1.05rem, 1rem + .35vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  /* ---------------------------- sections ---------------------------- */
+
+  section { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); }
+
+  .eyebrow {
+    font-family: Archivo, sans-serif;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 .5rem;
+  }
+
+  h2 {
+    font-family: Archivo, sans-serif;
+    font-weight: 600;
+    font-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.95rem);
+    letter-spacing: -0.014em;
+    line-height: 1.15;
+    margin: 0 0 .35rem;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-family: Archivo, sans-serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: -0.005em;
+    margin: 2rem 0 .4rem;
+  }
+
+  .lede {
+    color: var(--ink-soft);
+    max-width: var(--measure);
+    margin: 0 0 1.75rem;
+  }
+
+  p { max-width: var(--measure); }
+
+  a { color: var(--accent-ink); text-underline-offset: .18em; }
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* ------------------------ numbered sequences ------------------------ */
+
+  ol.steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  ol.steps > li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0 1rem;
+    align-items: start;
+  }
+  ol.steps > li::before {
+    content: counter(step);
+    font-family: Archivo, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: .82rem;
+    line-height: 1.7rem;
+    text-align: center;
+    color: var(--accent);
+    background: var(--accent-wash);
+    border-radius: 999px;
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-top: .18rem;
+  }
+  ol.steps h3 { margin: 0 0 .2rem; }
+  ol.steps p { margin: 0; }
+  ol.steps p + p { margin-top: .5rem; }
+
+  /* ------------------------------ cards ------------------------------ */
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem;
+  }
+  .card h3 { margin: 0 0 .3rem; font-size: .98rem; }
+  .card p  { margin: 0; font-size: .93rem; color: var(--ink-soft); }
+  .card p + p { margin-top: .5rem; }
+
+  .card .tag {
+    display: inline-block;
+    font-family: Archivo, sans-serif;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: .15rem .45rem;
+    border-radius: 4px;
+    background: var(--sunk);
+    color: var(--ink-faint);
+    margin-bottom: .5rem;
+  }
+  .card .tag.needed { background: var(--accent-wash); color: var(--accent-ink); }
+  .card .tag.optional { background: var(--warn-wash); color: var(--warn); }
+
+  /* ------------------------------ notes ------------------------------ */
+
+  .note {
+    border-left: 3px solid var(--accent);
+    background: var(--accent-wash);
+    border-radius: 0 8px 8px 0;
+    padding: .85rem 1.1rem;
+    margin: 1.5rem 0;
+    max-width: var(--measure);
+  }
+  .note.caution { border-left-color: var(--warn); background: var(--warn-wash); }
+  .note p { margin: 0; font-size: .95rem; }
+  .note p + p { margin-top: .5rem; }
+  .note strong { font-family: Archivo, sans-serif; font-weight: 600; font-size: .93rem; }
+
+  /* ------------------------------ code ------------------------------ */
+
+  code, kbd, .path {
+    font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: .87em;
+  }
+  code {
+    background: var(--sunk);
+    padding: .1em .35em;
+    border-radius: 4px;
+  }
+  kbd {
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: .08em .38em;
+    font-size: .8em;
+    white-space: nowrap;
+  }
+  pre {
+    background: var(--sunk);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: .9rem 1.1rem;
+    overflow-x: auto;
+    margin: 1.2rem 0;
+  }
+  pre code { background: none; padding: 0; font-size: .84rem; line-height: 1.65; }
+
+  /* ------------------------------ tables ------------------------------ */
+
+  .scroll { overflow-x: auto; margin: 1.4rem 0; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 32rem;
+    font-size: .93rem;
+  }
+  th, td {
+    text-align: left;
+    padding: .6rem .8rem .6rem 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font-family: Archivo, sans-serif;
+    font-weight: 600;
+    font-size: .74rem;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    border-bottom-color: var(--rule-strong);
+  }
+  td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; padding-right: 1.4rem; }
+  td.num { font-variant-numeric: tabular-nums; }
+
+  /* ------------------------------ details ------------------------------ */
+
+  details {
+    border-top: 1px solid var(--rule);
+    padding: .1rem 0;
+  }
+  details[open] { padding-bottom: 1rem; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: .85rem 0;
+    font-family: Archivo, sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: "";
+    width: .42rem;
+    height: .42rem;
+    border-right: 1.6px solid var(--accent);
+    border-bottom: 1.6px solid var(--accent);
+    transform: rotate(-45deg);
+    transition: transform .18s ease;
+    flex: none;
+  }
+  details[open] > summary::before { transform: rotate(45deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::before { transition: none; }
+  }
+
+  .fine { font-size: .88rem; color: var(--ink-faint); }
+
+  footer {
+    margin-top: 4.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-faint);
+    font-size: .88rem;
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="layers" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h1>Resin&#8203;2FDM Workflow</h1>
+    <p class="standfirst">Drop in a miniature, get back a file your slicer is already set up to print — resin supports converted into ones an FDM printer can actually make.</p>
+  </header>
+
+  <section>
+    <p class="eyebrow">Start here</p>
+    <h2>Four things to install</h2>
+    <p class="lede">The tool doesn't do the work itself — it drives programs you already use, and it needs them present. Open <strong>Resin2FDM.app</strong> and click <strong>Setup</strong>: it checks all four and links to whatever is missing.</p>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag needed">Required</span>
+        <h3>Blender</h3>
+        <p>Does the conversion, in the background. You never see a window.</p>
+        <p class="fine">4.2 or newer.</p>
+      </div>
+      <div class="card">
+        <span class="tag needed">Required</span>
+        <h3>The Resin2FDM add-on</h3>
+        <p>Painted4Combat's Blender add-on, which separates a miniature from its supports and thickens them. Either edition works — see below.</p>
+      </div>
+      <div class="card">
+        <span class="tag needed">Required</span>
+        <h3>OrcaSlicer</h3>
+        <p>Where the finished file opens to be sliced and sent to your printer.</p>
+        <p class="fine">Bambu Studio works too.</p>
+      </div>
+      <div class="card">
+        <span class="tag optional">Only if needed</span>
+        <h3>Lychee Slicer</h3>
+        <p>Generates resin supports for models that arrive without them. Skip it if all your minis come pre-supported.</p>
+        <p class="fine">Tested against 7.6.6.</p>
+      </div>
+    </div>
+
+    <p>Setup also asks macOS for <strong>Accessibility permission</strong>. That is only used for one thing: typing the destination into Lychee's save dialog, which is a native panel no program can otherwise reach. Everything else works without it.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Start here</p>
+    <h2>Then give it a print profile</h2>
+    <p class="lede">The tool has no idea what printer you own. A profile tells it — and it's the single thing you must set up before converting anything.</p>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Set your print up in OrcaSlicer</h3>
+          <p>Choose your printer, your filament, and the process you want miniatures printed at. A fine layer height is the point of all this — 0.08&nbsp;mm on a 0.2&nbsp;mm nozzle is a good starting pair.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>File &rsaquo; Export &rsaquo; Export Project As…</h3>
+          <p>Save the <code>.3mf</code> anywhere. It doesn't matter what's on the plate; only the settings are read.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Import it into the app</h3>
+          <p>Next to the profile menu, click <strong>Manage…</strong>, then <strong>Import Project…</strong>. Name it something you'll recognise at a glance — <span class="path">A1 mini · 0.08 minis</span>.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p>Import one profile per way you print. Most people end up with two or three: a fine one for detailed minis, a coarser one for big models on a wider nozzle.</p>
+
+    <div class="note">
+      <p><strong>Bought a profile as a preset instead?</strong></p>
+      <p>Painted4Combat and others sell process presets as <code>.json</code> files. Those state only what they change — often twenty-odd settings, sometimes with no line widths at all — so they're useless on their own. Use <strong>From Presets…</strong>, name the printer and filament they go with, and the tool resolves the full inheritance chain out of OrcaSlicer's own bundled profiles.</p>
+      <p>One catch: a preset-built profile only works with the <strong>paid</strong> add-on, which writes its own 3MF for the settings to be merged into. With the free add-on the tool builds the 3MF itself, and that needs a complete configuration — which only a project export has. The app checks before it starts, and tells you.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Every day</p>
+    <h2>Printing a miniature</h2>
+
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Drop the minis into the window</h3>
+          <p>STL, OBJ or 3MF, individually or a whole folder.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Pick the profile</h3>
+          <p>The line beneath the menu shows what you'll get: the printer, the layer height, the height the supports will print at, and the nozzle to have fitted.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Say whether they already have resin supports</h3>
+          <p><strong>Make supports</strong> is the default, and the one to reach for: it works on any model, and fresh supports are generated to suit FDM rather than inherited from whoever prepared the file. Pick <strong>Already supported</strong> only when you want to keep the supports a model came with — it is quicker, but some pre-supported files have them welded on and cannot be converted at all.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Press Start</h3>
+          <p>A pre-supported mini takes about a second. Generating supports takes roughly a minute — and close to half of that is Lychee&#8217;s advert, not work.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Slice and print</h3>
+          <p>OrcaSlicer opens with your file. Press <strong>Slice plate</strong>, then <strong>Print</strong>.</p>
+          <p>Slicing warns that the supports touch the model. That's expected — it's what resin supports do, and it's the whole reason the geometry looks like that. Dismiss it.</p>
+        </div>
+      </li>
+    </ol>
+
+    <p>Every run gets its own folder under <span class="path">runs/</span>, holding what was staged, what came back from Lychee, and the finished file. Nothing overwrites anything.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Every day</p>
+    <h2>Minis that arrive without supports</h2>
+    <p class="lede">Choose <strong>Make supports</strong> and the tool runs Lychee for you: clears the plate, imports, arranges, auto-supports, exports, and fills in the save dialog. You don't click anything.</p>
+
+    <p>About a minute for a single miniature. Twenty seconds of that is Lychee&#8217;s free-version advert, which holds its <strong>Continue</strong> button disabled on a countdown before the export can go ahead; the tool waits it out and clicks the moment it goes live. The rest is real work — importing, arranging, and generating the supports themselves.</p>
+
+    <div class="note caution">
+      <p><strong>If the automation can't find its way</strong></p>
+      <p>The buttons it clicks belong to Lychee 7.6.6. On a different release they may have moved. When that happens the run doesn't fail — it hands the job back to you with the export folder already on your clipboard, and picks up on its own the moment a file lands there. In the save dialog press <kbd>⌘⇧G</kbd>, then <kbd>⌘V</kbd>.</p>
+    </div>
+
+    <h3>Several minis at once</h3>
+    <p><strong>All together</strong> is the default: one Lychee session for the lot, which is much quicker and lets the plate be arranged as a set. <strong>One at a time</strong> carries each model right through before staging the next — slower, but one awkward model cannot hold up the rest.</p>
+    <p>Lychee's free version can only export the whole plate as a single merged file, which is why <strong>Support export is one merged plate file</strong> is on by default. The tool then separates the miniatures from the supports itself, by the size gap between them: a mini body is tens of thousands of triangles, a support column a few hundred. If the number it finds doesn't match the number you sent, it says so rather than quietly guessing.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Good to know</p>
+    <h2>Free add-on or paid</h2>
+    <p class="lede">Both work. The free one converts and thickens; the paid one adds finish. The app reports which it found, and silently skips anything the installed edition can't do rather than failing.</p>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>&nbsp;</th><th>Lite (free)</th><th>Advanced (paid)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Separate mini from supports</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Thicken supports</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Supports at their own layer height</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Tip detection and thickening</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Mesh repair</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Writes its own 3MF</td><td>No — the tool builds it</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Tips are the fine points where a support meets the model. The paid add-on can find them and thicken them separately, so they survive the print without fusing into the surface. Without it, supports are thickened uniformly — which prints fine, and is what most people start with.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Good to know</p>
+    <h2>What the tool changes in your settings</h2>
+    <p class="lede">Your profile goes into the exported file as-is, with three deliberate exceptions.</p>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Change</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Slicer supports off</td>
+            <td>The converted resin supports are real geometry. Leaving the slicer's own supports on grows a second set through them — on one test that alone cost an extra 85 minutes.</td>
+          </tr>
+          <tr>
+            <td>Supports get their own layer height</td>
+            <td>Twice the miniature's, capped at what your printer allows. Supports are scaffolding: printing them at the model's resolution is time spent on something you throw away.</td>
+          </tr>
+          <tr>
+            <td>Bed temperature, if you set one</td>
+            <td>Optional, off unless you ask. When set it's written to every plate type, so whichever plate you pick in the slicer can't change it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">All three are per-profile, under <strong>Manage…</strong> &rsaquo; <strong>Options</strong>.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">When it goes wrong</p>
+    <h2>What the messages mean</h2>
+
+    <details>
+      <summary>“Supports are welded on”</summary>
+      <p>The model arrived with its supports fused into the body as one solid mesh — not two shapes touching, but one shape. There is nothing to separate, and no amount of clever geometry can undo it.</p>
+      <p>Use the model's unsupported version and choose <strong>Make supports</strong>. Some sellers ship both; if yours doesn't, ask.</p>
+      <p class="fine">Pre-supported files from most stores are fine. This is a per-model thing, not a per-store one — the same set can contain some of each.</p>
+    </details>
+
+    <details>
+      <summary>“No supports found”</summary>
+      <p>Nothing on the model looked like resin supports. Usually this means it's a bare miniature and the wrong button was pressed — switch to <strong>Make supports</strong>.</p>
+    </details>
+
+    <details>
+      <summary>“Separated 3 miniatures but 5 were sent for supporting”</summary>
+      <p>A merged plate export was split, and the count didn't match. The result is probably still usable but worth opening in the slicer before you print: a mini may have ended up grouped with the supports, which means it'll print at the supports' coarser layer height.</p>
+      <p>Converting a smaller batch usually fixes it.</p>
+    </details>
+
+    <details>
+      <summary>Lychee opened but nothing happened</summary>
+      <p>The automation needs Lychee's debugging port, which it opens on launch. If Lychee was already running from before you installed this, quit it and let the tool start it.</p>
+      <p>If the save dialog appears and then just sits there, Accessibility permission hasn't been granted — check <strong>Setup</strong>.</p>
+    </details>
+
+    <details>
+      <summary>The supports snap off during the print</summary>
+      <p>Raise the support thickness. It's added to the resin support's existing diameter, not the final size — the default <code>+0.4&nbsp;mm</code> is tuned for a 0.2&nbsp;mm nozzle, where resin supports of 0.5–0.6&nbsp;mm land near the 1&nbsp;mm the Resin2FDM documentation recommends. On a 0.4&nbsp;mm nozzle start nearer <code>+0.6</code>.</p>
+      <p>If instead they're impossible to remove without damaging the mini, come down.</p>
+    </details>
+
+    <details>
+      <summary>macOS says the app is damaged, or refuses to open it</summary>
+      <p>Nothing is damaged. macOS blocks any program that arrived from the internet and is not signed by a paying Apple developer, and this one is not — the message for that case happens to say &#8220;damaged&#8221; and suggests moving it to the Bin. Don&#8217;t.</p>
+      <p>Clear the download flag once, replacing the path with wherever you put the folder — you can drag the folder onto the Terminal window to fill it in:</p>
+<pre><code>xattr -dr com.apple.quarantine "/path/to/Resin2FDM Workflow"</code></pre>
+      <p>Everything opens normally afterwards, the native app included. Right-clicking <span class="path">Start Resin2FDM.command</span> and choosing <strong>Open</strong> does the same thing for you, and unzipping from Terminal rather than double-clicking the zip in Finder stops the flag being applied at all.</p>
+    </details>
+
+    <details>
+      <summary>The first layer won't stick, or scars the plate</summary>
+      <p>Not something this tool can fix, but the usual causes, in order: the nozzle isn't seated right against the heatbreak, the bed hasn't been levelled since the last hardware change, or the Z offset is a hair low. Re-seat the nozzle, force a fresh auto bed level, then nudge Z up in 0.02&nbsp;mm steps.</p>
+    </details>
+  </section>
+
+  <section>
+    <p class="eyebrow">Reference</p>
+    <h2>Under the lid</h2>
+    <p class="lede">Everything below is optional reading.</p>
+
+    <details>
+      <summary>Where things live</summary>
+      <div class="scroll">
+        <table>
+          <tbody>
+            <tr><td><span class="path">Profiles/</span></td><td>Your imported print profiles, one folder each, plain JSON. Copy a folder to move a profile to another machine.</td></tr>
+            <tr><td><span class="path">runs/</span></td><td>One folder per run: what was staged, what came back from the support app, and the finished file. Safe to delete whenever.</td></tr>
+            <tr><td><span class="path">logs/</span></td><td>Blender's full output per run. Where to look when a conversion fails for a reason the app couldn't name.</td></tr>
+            <tr><td><span class="path">config.json</span></td><td>Defaults — thicknesses, batch behaviour, whether to open the slicer. Every key is commented in the file.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details>
+      <summary>How the conversion actually works</summary>
+      <p>Resin supports are a forest of thin spikes, sized for a printer that cures liquid. An FDM nozzle can't lay a 0.3&nbsp;mm column reliably, so the add-on separates the miniature from the supports, thickens the supports until they're printable, and puts the pair back down as two objects.</p>
+      <p>Two objects, not one, is the important part: it lets the supports carry their own settings. They print at double the layer height, with two walls and a flat speed, while the miniature keeps the fine settings you chose. That's where the time saving comes from.</p>
+      <p>A small level cube is added at the base so the slicer has something square to start from.</p>
+    </details>
+
+    <details>
+      <summary>Where the 3MF comes from</summary>
+      <p>The paid add-on writes a 3MF with slicer settings inside it; the tool rewrites those settings to match your profile.</p>
+      <p>The free add-on writes two plain STLs and nothing else, so the tool assembles the 3MF itself — same two objects, same per-object support overrides, your profile embedded. The intermediate STLs are kept in a <span class="path">parts/</span> folder next to the result, which is what to look at if a converted file ever comes out wrong.</p>
+    </details>
+
+    <details>
+      <summary>Driving it from the command line</summary>
+      <p>The app is a front end for <span class="path">bin/r2fdm.py</span>. Everything it does is available directly.</p>
+<pre><code># what's installed, as JSON
+python3 bin/r2fdm.py --check
+
+# import a profile from an OrcaSlicer project export
+python3 bin/r2fdm.py --import-project ~/Desktop/setup.3mf --name "A1 mini · 0.08"
+
+# convert pre-supported minis
+python3 bin/r2fdm.py --supported --profile a1-mini-0-08 ~/Minis/*.stl
+
+# generate supports first, hands-off
+python3 bin/r2fdm.py --needs-supports --auto-lychee --merged ~/Minis/orc.stl</code></pre>
+      <p class="fine"><code>--help</code> lists the rest.</p>
+    </details>
+
+    <details>
+      <summary>Passing the tool on to someone else</summary>
+      <p>Run <code>bash bin/package.sh</code>. It builds <span class="path">dist/Resin2FDM-Workflow-1.0.zip</span> containing the app and the code, and deliberately nothing else — no runs, no logs, no profiles, and none of the paid presets or add-ons, which aren't ours to redistribute.</p>
+      <p>Whoever receives it opens the app, works through Setup, imports one profile, and is going.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Built on the Resin2FDM add-on by Painted4Combat. Blender, Lychee Slicer and OrcaSlicer belong to their respective authors — install them yourself; nothing here bundles them.</p>
+  </footer>
+
+</div>

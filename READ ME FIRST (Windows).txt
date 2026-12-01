@@ -1,0 +1,54 @@
+Resin2FDM Workflow — Windows (beta)
+===================================
+
+Beta means: the conversion has been tested thoroughly, but on macOS. Nobody has
+yet run this on a real Windows machine. It should work. If it doesn't, the
+error message is worth sending to me — that is the fastest way to get it fixed.
+
+
+Getting started
+---------------
+
+  1. Install Python from python.org, and TICK "Add python.exe to PATH" on the
+     first screen of the installer. Tk is included, so there is nothing else
+     to install.
+
+  2. Double-click  Start Resin2FDM.bat
+
+  3. In the window, click Setup. It checks for Blender, the Resin2FDM add-on
+     and OrcaSlicer, and links to whatever is missing.
+
+  4. Import a print profile: in OrcaSlicer choose your printer and print
+     settings, then File > Export > Export Project As..., and import that
+     .3mf in the app.
+
+Then drop miniatures in and press Start.
+
+
+The one thing that is not automatic yet
+---------------------------------------
+
+When the tool generates supports it drives Lychee for you — clears the plate,
+arranges, auto-supports, exports. But Lychee's Save box is a native Windows
+dialog, and the code that fills that in automatically is macOS-only so far.
+
+So on Windows a support run stops at the Save box and waits for you to press
+Save. The folder is already open and its path is on your clipboard. The moment
+the file lands, the run carries on by itself.
+
+Everything else is unattended.
+
+
+If Blender is not found
+-----------------------
+
+The app looks in the usual places, including the Steam install. If yours is
+somewhere else, open config.json in Notepad and set:
+
+    "blender_path": "C:\\Path\\To\\blender.exe"
+
+
+Read the guide
+--------------
+
+QuickStart.html — open it in any browser. Three steps, with screenshots.

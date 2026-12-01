@@ -301,6 +301,23 @@ def select_by_size_gap(expected_minis=None):
     return bool(minis)
 
 
+def _set_slider(prop_name, value):
+    """Fija un slider del add-on, sea un float directo o un grupo con .thickness."""
+    import bpy
+
+    scene = bpy.context.scene
+    if not hasattr(scene, prop_name):
+        return False
+    current = getattr(scene, prop_name)
+    if isinstance(current, (int, float)):
+        setattr(scene, prop_name, value)
+        return True
+    for attr in ("thickness", "value"):
+        if hasattr(current, attr):
+            setattr(current, attr, value)
+            return True
+    return False
+
 # ---------------------------------------------------------------------------
 # The Lite pipeline
 # ---------------------------------------------------------------------------
@@ -355,7 +372,9 @@ def process_lite(filepath, output_folder, settings, expected_minis=None):
 
         thickness = settings.get("support_thickness")
         if thickness:
-            bpy.context.scene.thickness_slider.thickness = float(thickness)
+            if not _set_slider("resin2fdm_thickness_slider", float(thickness)):
+                emit("warning", message="No se pudo fijar el grosor de los supports; "
+                                        "se usa el valor por defecto del add-on.")
         bpy.context.view_layer.objects.active = supports
         bpy.ops.resin2fdm.thicken()
         bpy.ops.resin2fdm.apply_thickness()
